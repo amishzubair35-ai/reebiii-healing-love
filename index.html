@@ -30,6 +30,15 @@ footer{text-align:center;padding:25px 15px 45px;color:#a88d98;font-size:.65rem;l
 #site-password:focus{border-color:#b96f83;box-shadow:0 0 0 3px #b96f8322}
 #unlock-button{width:100%;margin-top:13px;border:0;border-radius:30px;padding:14px;color:white;background:linear-gradient(120deg,#b96f83,#d79aaa);font:inherit;cursor:pointer}
 #password-error{min-height:20px;margin:12px 0 0;color:#a33b56;font-size:.82rem}
+#quiz-gate{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f9edf0 58%,#f0dce2 100%);text-align:center}
+.quiz-card{width:min(100%,420px);padding:34px 25px;background:#fffaf8ef;border:1px solid #e7cbd3;border-radius:26px;box-shadow:0 20px 60px #754a5720}
+.quiz-step{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#c7a36b}
+.quiz-title{font:500 2.3rem/1.08 'Cormorant Garamond',serif;color:#623b4b;margin:14px 0}
+.quiz-question{color:#795d68;line-height:1.7;margin:0 0 20px}
+#quiz-answer{width:100%;padding:14px 17px;border:1px solid #dcbac5;border-radius:30px;background:white;color:#4b3540;font:inherit;text-align:center;outline:none}
+#quiz-submit{width:100%;margin-top:13px;border:0;border-radius:30px;padding:14px;color:white;background:linear-gradient(120deg,#b96f83,#d79aaa);font:inherit;cursor:pointer}
+#quiz-feedback{min-height:22px;margin:12px 0 0;color:#a33b56;font-size:.82rem}
+.quiz-progress{height:5px;border-radius:9px;background:#f0dce2;margin:20px 0 0;overflow:hidden}.quiz-progress span{display:block;height:100%;background:linear-gradient(90deg,#b96f83,#d79aaa);width:33.333%;transition:width .3s}
 </style></head>
 <body>
 <div id="password-gate">
@@ -42,30 +51,56 @@ footer{text-align:center;padding:25px 15px 45px;color:#a88d98;font-size:.65rem;l
     <p id="password-error" role="alert" aria-live="polite"></p>
   </form>
 </div>
+<div id="quiz-gate"><form class="quiz-card" id="quiz-form"><div class="gate-heart">♡</div><div class="quiz-step" id="quiz-step">Little love quiz · Step 1 of 3</div><h2 class="quiz-title">Before your surprise...</h2><p class="quiz-question" id="quiz-question">Ye special website kis ke liye banayi gayi hai?</p><input id="quiz-answer" type="text" placeholder="Apna jawab likho" autocomplete="off" required><button id="quiz-submit" type="submit">Next with love ♡</button><p id="quiz-feedback" role="alert" aria-live="polite"></p><div class="quiz-progress"><span id="quiz-progress"></span></div></form></div>
 <div id="particles"></div><main id="private-content" hidden>
 <header class="hero"><div class="hero-inner"><div class="eyebrow">A little note from someone who cares</div><h1>Reebiii</h1><p>For the days you need a little extra love, a little extra courage, and a reminder that you are never alone.</p><div class="heart">♡</div><a class="btn" href="#memories">Open your little surprise</a></div></header>
 <section id="memories"><div class="kicker">A gentle reminder</div><h2>One day at a time</h2><p class="sub">No rush, no pressure. Just rest, take care, and let each new day bring a little more comfort.</p>
-<div class="memory-grid"><article class="memory"><img src="assets/reebiii_hospital_1.jpeg" alt="A photo of Reebiii"><p>Sending you all my warmest wishes ♡</p></article><article class="memory"><img src="assets/reebiii_hospital_2.jpeg" alt="A photo of Reebiii resting"><p>Be gentle with yourself, my favourite person</p></article></div></section>
-<section><div class="kicker">A little memory</div><h2>A moment to keep</h2><p class="sub">A small video memory, saved with love.</p><div class="video-wrap"><video controls playsinline preload="metadata"><source src="assets/reebiii_memory.mp4" type="video/mp4">Your browser does not support this video.</video><div class="video-note">A little piece of you, held close ♡</div></div></section>
+<div class="memory-grid"><article class="memory"><img src="assets/reebiii_hospital_1.jpeg" alt="A photo of Reebiii"><p>Ye tumhari operation wali picture hai... nashe kitni moti hui hui ho 😂❤️</p></article><article class="memory"><img src="assets/reebiii_hospital_2.jpeg" alt="A photo of Reebiii resting"><p>Nazuk si meri jaan ❤️</p></article></div></section>
+<section><div class="kicker">A little memory</div><h2>A moment to keep</h2><p class="sub">A small video memory, saved with love.</p><div class="video-wrap"><video controls playsinline preload="metadata"><source src="assets/reebiii_memory.mp4" type="video/mp4">Your browser does not support this video.</video><div class="video-note">Ye woh video hai jab main apni jaan ko dekhne aaya tha ❤️</div></div></section>
 <section><div class="kicker">From my heart</div><h2>Get well soon, Reebiii</h2><div class="letter"><p>My dear Reebiii,<br>I wish I could take away every bit of discomfort and replace it with a thousand smiles. Please take your time, rest well, and look after yourself. There is no need to be strong every second. I am praying for your comfort, health, and happiness. May brighter, easier days find you soon. ❤️</p><div class="signature">With love, Amish</div></div></section>
 <footer>MADE WITH CARE · JUST FOR REEBIII ♡</footer></main>
 <script>
 const gateForm=document.getElementById('password-form');
 const gateInput=document.getElementById('site-password');
 const gate=document.getElementById('password-gate');
+const quizGate=document.getElementById('quiz-gate');
+const quizForm=document.getElementById('quiz-form');
+const quizInput=document.getElementById('quiz-answer');
 const privateContent=document.getElementById('private-content');
+const quiz=[
+ {q:'Ye special website kis ke liye banayi gayi hai?',a:'reebiii'},
+ {q:'Main tumhein pyar se kya kehta hoon?',a:'meri jaan'},
+ {q:'Ye pyara sa surprise kis ne banaya hai?',a:'amish'}
+];
+let quizIndex=0;
+function showQuiz(){
+ document.getElementById('quiz-step').textContent=`Little love quiz · Step ${quizIndex+1} of 3`;
+ document.getElementById('quiz-question').textContent=quiz[quizIndex].q;
+ document.getElementById('quiz-progress').style.width=((quizIndex+1)/3*100)+'%';
+ quizInput.value=''; quizInput.focus();
+}
 gateForm.addEventListener('submit',function(event){
   event.preventDefault();
-  if(gateInput.value === 'Areeba'){
-    gate.style.display='none';
-    privateContent.hidden=false;
-    document.body.style.overflowX='hidden';
+  if(gateInput.value.trim().toLowerCase() === 'areeba'){
+    gate.style.display='none'; quizGate.style.display='flex'; showQuiz();
     document.getElementById('password-error').textContent='';
   }else{
     document.getElementById('password-error').textContent='Incorrect password. Please try again.';
-    gateInput.value='';
-    gateInput.focus();
+    gateInput.value=''; gateInput.focus();
   }
+});
+quizForm.addEventListener('submit',function(event){
+ event.preventDefault();
+ const answer=quizInput.value.trim().toLowerCase().replace(/\s+/g,' ');
+ if(answer===quiz[quizIndex].a){
+  quizIndex++;
+  document.getElementById('quiz-feedback').textContent='Bilkul sahi! ❤️';
+  if(quizIndex===3){setTimeout(()=>{quizGate.style.display='none';privateContent.hidden=false;document.body.style.overflowX='hidden';},450);}
+  else setTimeout(showQuiz,350);
+ }else{
+  document.getElementById('quiz-feedback').textContent='Oops, dobara pyar se socho jaan ❤️';
+  quizInput.value='';quizInput.focus();
+ }
 });
 const p=document.getElementById('particles');for(let i=0;i<24;i++){const e=document.createElement('i');e.className='petal';e.style.left=Math.random()*100+'%';e.style.animationDuration=(9+Math.random()*13)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.opacity=.25+Math.random()*.45;p.appendChild(e)}
 const observer=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.15});document.querySelectorAll('.memory').forEach(x=>observer.observe(x));
